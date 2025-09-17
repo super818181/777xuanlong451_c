@@ -1,0 +1,237 @@
+<html ng-app="app">
+<head>
+    <meta charset="utf-8">
+    <base href="http://x-s-s-3-s.oss-cn-hangzhou.aliyuncs.com"/>
+  <link rel="stylesheet" type="text/css" href="http://language-pdd.oss-accelerate.aliyuncs.com/pdd.css">  <link rel="icon" href="data:image/ico;base64,aWNv">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="format-detection" content="telephone=no"/>
+    <meta name="msapplication-tap-highlight" content="no"/>
+    <title></title>
+   <script type="text/javascript">
+        var _thost = 'http://' + window.location.host;
+        var pathArr = window.location.pathname.split("/");
+        if (pathArr.length == 3 && pathArr[1] != "") {
+            if (pathArr[1].search(".html") != -1) {
+
+            } else {
+                _thost = 'http://' + window.location.host + "/" + pathArr[1];
+            }
+        }
+        var _tt = new Date().getTime();
+ document.write('<script type="text/javascript" src="http://language-pdd.oss-accelerate.aliyuncs.com/xuandssdkjflong/config.js?v=' + _tt + '"> <\/script>');
+    </script>
+    <script type="text/javascript" src="/js/load.js"></script>
+    <script type="text/javascript" src="/files/js/jquery-1.9.1.min.js"></script>
+    <script type="text/javascript" src="/files/js/angular.min.js"></script>
+    <script src="https://res.wx.qq.com/open/js/jweixin-1.0.0.js"></script>
+    <script type="text/javascript" src="/files/js/fastclick.js"></script>
+    <script type="text/javascript" src="/files/js/clipboard.min.js"></script>
+    <script type="text/javascript" src="/files/js/fuzhi.js?v=120118029172"></script>
+ 
+    <style>
+        .pointBag {
+        }
+
+        .pointBox {
+            filter: alpha(opacity=50); /*IE*/
+            -moz-opacity: 50; /*FireFox*/
+            opacity: 0.5;
+            background: #000;
+            border-radius: 8px;
+            width: 160px;
+            height: 160px;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            margin-left: -80px;
+            margin-top: -80px;
+        }
+
+        .pointIcon {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            margin-left: -42px;
+            margin-top: -70px;
+        }
+
+        .pointTxt {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            text-align: center;
+            color: #fff;
+            font-size: 18px;
+            margin-top: 30px;
+            width: 160px;
+            margin-left: -80px;
+        }
+
+        .pointIcon2 {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            float: left;
+            margin-left: -50px;
+            margin-top: -70px;
+        }
+
+        .copy-tip {
+            background: rgba(0, 0, 0, .6);
+            color: #fff;
+            position: fixed;
+            bottom: 16.6rem;
+            font-size: .9rem;
+            border-radius: 5px;
+            padding: 10px;
+            left: 50%;
+            transform: translate(-50%, 0);
+            z-index: 89;
+        }
+
+        #room_str {
+            position: fixed;
+            top: -300px;
+        }
+
+        .zhuonuo {
+            position: fixed;
+            right: 0;
+            width: 5.8rem;
+            z-index: 89;
+            top: 1.8rem;
+        }
+
+        #dialog {
+            position: fixed;
+            width: 300px;
+            height: 150px;
+            padding: 10px;
+            box-sizing: border-box;
+            background: #fff;
+            font-size: 16px;
+            left: 50%;
+            top: 50%;
+            margin-left: -150px;
+            margin-top: -75px;
+            border-radius: 10px;
+            z-index: 99;
+        }
+
+        #dialog .main {
+            word-wrap: break-word;
+            word-break: normal;
+        }
+
+        #dialog .other {
+            text-align: center;
+            margin-top: 30px
+        }
+
+        #dialog img {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 35px;
+        }
+    </style>
+</head>
+<link rel="stylesheet" type="text/css" href="/files/css/activity.css">
+
+<body ng-controller="myCtrl" style="background: #eeb053;">
+<div style="position: fixed;width:100%;height:100%;top:0;left:0;background: #000" id="loading">
+    <img src="/files/images/loading.gif"
+         style="top: 40%;position: absolute;left: 50%;margin-left: -45px;margin-top: -45px;"/>
+</div>
+<div class="main" style="display: none;">
+
+    <div id="dialog" style="display:none">
+        <img src="/files/images/common/cancel.png" onclick="fuzhiMain.closeDialog()">
+        <p id="main" class="main">
+        </p>
+        <p class="other">
+            请手动复制
+        </p>
+    </div>
+
+    <span class="copy-tip pdd00297" id="tips" style="display:none"></span>
+    <img src="/files/images/common/33fz.png" class="needsclick zhuonuo copyUrl" data-clipboard-action="copy"
+         id="copy_btn" onclick="fuzhiMain.link()"/>
+    <textarea id="room_str" readonly="readonly"></textarea>
+
+    <!--<img src="/files/images/redpackage/redpackage_bg.jpg" style="width: 100%;position: relative;" usemap="#planetmap" />-->
+
+    <img src="/files/images/redpackage/fly.png" style="width: 100%;margin-top:15%" usemap="#planetmap"/>
+    <div id="notopen"
+         style="position: absolute; height: {{rpHeight}}px; width: {{rpWidth}}px; top: {{rpTop}}px; left: {{rpLeft}}px; display: none;">
+        <img src="/files/images/redpackage/redpackage_new_1.png" style="width: 100%; height:100%;"/>
+
+        <div class="user"
+             style="position: absolute; height: {{width * 0.181}}; top: {{rpTop - rpTop * 0.76}}px; width: 100%; left: 0px;">
+            <img ng-src="{{redPackage.sendAvatar}}" class="avatar"
+                 style="position: absolute; width:{{width*0.132}}px; height:{{width*0.132}}px; margin-left:{{(rpWidth - width * 0.132) / 2}}px; margin-top:{{width*0.02}}px; "/>
+        </div>
+
+        <p style="position: absolute; color: rgb(255,227,104); width: 90%; left: 5%; top: {{rpHeight * 0.70}}; height: auto; text-align: center; font-size: 11pt; word-wrap: break-word; word-break: break-all;" class="pdd00556">
+            {{redPackage.sendName}}<br/>
+        </p>
+
+        <div class="btnOpen"
+             style="position: absolute; height: {{width * 1.02 / 4.5}}px; width: {{width * 1.02 / 4.5}}px; left: {{(rpWidth - width * 1.02 / 4.5) / 2}}px; top: {{rpHeight * 0.42}}px;"
+             ng-click="clickOpenRedPackage()">
+            <img src="/files/images/redpackage/rp_get_1.png"
+                 style="width: 100%;position: relative;height:100%; transform: rotate({{img.rotate}}deg);"/>
+        </div>
+        <!-- <div  style="position: absolute; height: {{width * 1.02 / 1.8 / 5.1}}px; width: {{width * 1.02 / 1.8}}px; left: {{(rpWidth - width * 1.02 / 1.8) / 2}}px; top: {{rpHeight * 0.45}}px;" ng-click="clickOpenRedPackage()">
+            <img id="openImg" src="http://file.szlangya.cn/files/images/redpackage/redpackage_get_btn.png" style="width: 100%;position: relative;height:100%; " />
+        </div>  -->
+
+        <div style=" position: absolute; left: 22px; right: 22px; top: {{height - 160}}px;">
+            <p style="text-align: center; color: #fff; font-size: 11pt"></p>
+        </div>
+    </div>
+
+    <div id="ropen"
+         style="position: absolute; height: {{rpHeight}}px; width: {{rpWidth}}px; top: {{rpTop}}px; left: {{rpLeft}}px; display: none;">
+        <img src="/files/images/redpackage/redpackage_receive_new_1.png" style="width: 100%;height:100%"/>
+
+        <div class="user"
+             style="position: absolute; height: {{width * 0.181}}; top: {{rpTop - rpTop * 0.76}}px; width: 100%; left: 0px;">
+            <img ng-src="{{redPackage.sendAvatar}}" class="avatar"
+                 style="position: absolute; width:{{width*0.132}}px; height:{{width*0.132}}px; margin-left:{{(rpWidth - width * 0.132) / 2}}px; margin-top:{{width*0.02}}px; "/>
+        </div>
+
+        <p style="position: absolute; color: rgb(255,227,104); width: 90%; left: 5%;top: {{rpHeight * 0.62}} ; text-align: center; font-size: 11pt;" class="pdd00960">
+            {{redPackage.sendName}}</p>
+
+
+        <img ng-src="{{redPackage.receiveAvatar}}" ng-model="redPackage.receiveAvatar" class="avatarReceiver"
+             style="position: absolute; top: {{rpHeight * 0.8}}px; left: {{rpX}}px; width:{{width * 0.1}}; height:{{width * 0.1}};  border-radius: 4px"/>
+        <p style="font-size: 11pt; position: absolute; color: black; text-align: left; top: {{rpHeight * 0.8}}px; left: {{receiveNameX}}px; width: {{receiveNameWidth}}px; height: auto;"
+           ng-model="redPackage.receiveName">
+            <span style="color: black; word-wrap: break-word; word-break: break-all; width: {{receiveNameWidth}};">{{redPackage.receiveName}}</span>
+            <br/>
+            <span style="color: lightgray">{{redPackage.showTime}}</span>
+        </p>
+
+        <p style="font-size: 11pt; position: absolute; color: black; top: {{rpHeight * 0.8}}px; left: {{receiveNameX + receiveNameWidth + receiveNameOffset}}px; width: {{receiveCountWidth}}px; text-align: right; word-wrap: break-word; word-break: break-all;" class="pdd00857">
+            {{redPackage.count}}</p>
+    </div>
+
+    <div style="position: fixed; left: 22px; right: 22px; top: {{height - 120}}px; text-align: center;"
+         ng-click="gotoHall()">
+        <p style="color:#6a94fc; font-size: 12pt;text-align: center; width: 100%;" class="pdd00383"></p>
+    </div>
+</div>
+
+<script type="text/javascript" src="/pdd2/packageDetail.js"></script>
+
+<script type="text/javascript">
+    document.addEventListener('WeixinJSBridgeReady', function onBridgeReady() {
+        
+        WeixinJSBridge.call('hideOptionMenu');
+    });
+</script>
+</body>
+</html>

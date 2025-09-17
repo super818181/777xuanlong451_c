@@ -1,0 +1,207 @@
+<html>
+<head>
+    <meta charSet="utf-8">
+    <base href="http://x-s-s-3-s.oss-cn-hangzhou.aliyuncs.com"/>
+  <link rel="stylesheet" type="text/css" href="http://language-pdd.oss-accelerate.aliyuncs.com/pdd.css">  <link rel="icon" href="data:image/ico;base64,aWNv">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="format-detection" content="telephone=no"/>
+    <meta name="msapplication-tap-highlight" content="no"/>
+    <title></title>
+    <script type="text/javascript">
+                var _thost = 'http://' + window.location.host;
+        var pathArr = window.location.pathname.split("/");
+        if(pathArr.length==3 && pathArr[1] != ""){
+            if(pathArr[1].search(".html")!=-1){
+
+            }else{
+                _thost = 'http://' + window.location.host + "/" + pathArr[1];
+            }
+        }
+        var _tt = new Date().getTime();
+ document.write('<script type="text/javascript" src="http://language-pdd.oss-accelerate.aliyuncs.com/xuandssdkjflong/config.js?v=' + _tt + '"> <\/script>');
+
+    </script>
+    <script type="text/javascript" src="/js/load.js"></script>
+
+    <script type="text/javascript" src="/files/js/fastclick.js"></script>
+    <link rel="stylesheet" type="text/css" href="/files/css/activity.css">
+    <link rel="stylesheet" type="text/css" href="/files/css/alert.css">
+    <link rel="stylesheet" href="/files/css/vant-index.css">
+    <script type="text/javascript" src="/fiesc/js/aes.js"></script>
+    <script type="text/javascript" src="/files/js/md5.js"></script>
+    <script type="text/javascript" src="/pdd2/inviteDetail.js"></script>
+
+    <script type="text/javascript">
+        document.documentElement.style.fontSize = document.documentElement.clientWidth / 360 * 100 + 'px';
+        window.addEventListener('load', function () {
+            FastClick.attach(document.body);
+        }, false);
+    </script>
+    <style>
+        .copy-tip {
+            background: rgba(0, 0, 0, .6);
+            color: #fff;
+            position: fixed;
+            bottom: .6rem;
+            font-size: .15rem;
+            border-radius: 5px;
+            padding: 10px;
+            left: 50%;
+            transform: translate(-50%, 0);
+            z-index: 89;
+        }
+
+        #room_str {
+            position: fixed;
+            top: -300px;
+        }
+
+        .zhuonuo {
+            position: fixed;
+            right: 0;
+            width: .8rem;
+            z-index: 89;
+            top: .1rem;
+        }
+
+        #dialog {
+            position: fixed;
+            width: 300px;
+            height: 150px;
+            padding: 10px;
+            box-sizing: border-box;
+            background: #fff;
+            font-size: 16px;
+            left: 50%;
+            top: 50%;
+            margin-left: -150px;
+            margin-top: -75px;
+            border-radius: 10px;
+            z-index: 99;
+        }
+
+        #dialog .main {
+            word-wrap: break-word;
+            word-break: normal;
+        }
+
+        #dialog .other {
+            text-align: center;
+            margin-top: 38px
+        }
+
+        #dialog img {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 35px;
+        }
+    </style>
+</head>
+
+<body style="background: #000;">
+<div id="dialog" style="display:none">
+    <img src="/files/images/common/cancel.png" onclick="fuzhiMain.closeDialog()">
+    <p id="main" class="main">
+    </p>
+    <p class="other pdd00296">
+        
+    </p>
+</div>
+
+<span class="copy-tip pdd00297" id="tips" style="display:none"></span>
+<!--<img src="--><?php //echo $file_url; ?>
+<!--files/images/common/33fz.png" class="needsclick zhuonuo copyUrl" data-clipboard-action="copy" id="copy_btn" onclick="fuzhiMain.link()"/>-->
+<textarea id="room_str" readonly="readonly"></textarea>
+<div style="position: fixed;width:100%;height:100%;top:0;left:0;background: #000" id="loading">
+    <img src="/files/images/common/loading.gif"
+         style="top: 40%;position: absolute;left: 50%;margin-left: -45px;margin-top: -45px;"/>
+</div>
+<div class="main" style="display: none;" id="app-main">
+    <img src="/files/images/common/33fz.png" class="needsclick zhuonuo" @click="copyClubUrl"/>
+
+    <img src="/files/images/index/common_back.png"
+         style="position: fixed;bottom: 0;width: 100vw;height: 22vw;z-index: 1;" @click="goBack">
+
+    <img src="/files/images/redpackage/union_bg.jpg"
+         style="top: 0;left: 0;width: 100%;height: 100%;position: relative;">
+
+    
+    <div class="alert" id="valert" v-show="isShowAlert">
+        <div class="alertBack"></div>
+        <div class="mainPart">
+            <div class="backImg">
+                <div class="blackImg"></div>
+            </div>
+            <div class="alertText">{{alertText}}</div>
+            <div v-show="alertType==3">
+                <div class="buttonLeft pdd00412" @click="closeAlert()"></div>
+                <div class="buttonRight pdd00384" @click="closeAlert()"></div>
+            </div>
+            <div v-show="alertType==7">
+                <div class="buttonMiddle pdd00350" @click="closeAlert()"></div>
+            </div>
+            <div v-show="alertType==8">
+            </div>
+        </div>
+    </div>
+
+    <div style="position: absolute;top: 10vh;left: 50%;margin-left: -25vh;height: 80vh;width: 50vh;"
+         v-if="inviteStatus==0">
+        <img src="/files/images/activity/union_card.jpg"
+             style="position: absolute;top: 0;left: 1vh;width: 48vh;height: 100%;">
+        <img src="/files/images/activity/union_card_bottom.png"
+             style="position: absolute;bottom: 0;width: 50vh;height: 35.25vh;">
+        <div class="imgOpen" @click="clickJoin()"
+             style="position: absolute;bottom: 10vh;left: 50%;margin-left: -10vh;width: 20vh;height: 20vh;backface-visibility:hidden;">
+            <img src="/files/images/activity/union_join.png"
+                 style="position: absolute;width: 20vh;height: 20vh;">
+        </div>
+
+        <img :src="inviteAvatar"
+             style="position: absolute;top: 6vh;left: 50%;margin-left: -6vh;width: 12vh;height: 12vh;border-radius: 6vh;">
+        <div style="position: absolute;top: 19vh;width: 100%;height: 5vh;line-height: 5vh;text-align: center;">
+            <p style="position: absolute;width: 100%;font-size: 2.5vh">
+                <span style="color: orange;">{{inviteName}}</span>
+                <span style="color: black" class="pdd00830"></span>
+            </p>
+        </div>
+
+        <div class="pdd00831" style="position: absolute;top: 25vh;width: 100%;height: 8vh;line-height: 8vh;font-size: 3vh;color: orange;text-align: center;">
+            
+        </div>
+
+        <div style="position: absolute;top: 35vh;left: 4vh;width: 42vh;height: 14vh;line-height: 3.5vh;font-size: 2.5vh;text-align: center;">
+        </div>
+
+    </div>
+
+    <div style="position: absolute;top: 10vh;left: 50%;margin-left: -25vh;height: 80vh;width: 50vh;"
+         v-if="inviteStatus==2">
+        <img src="/files/images/activity/union_cardb.jpg"
+             style="position: absolute;top: 0;left: 0;width: 50vh;height: 100%;">
+    </div>
+
+    <div style="position: absolute;top: 10vh;left: 50%;margin-left: -25vh;height: 80vh;width: 50vh;"
+         v-if="inviteStatus==1">
+        <img src="/files/images/activity/union_card.jpg"
+             style="position: absolute;top: 0;left: 0;width: 50vh;height: 100%;">
+        <img src="/files/images/activity/union_finish.png"
+             style="position: absolute;top: 12vh;left: 50%;margin-left: -6vh;width: 12vh;height: 12vh;">
+        <div class="pdd00832" style="position: absolute;top: 25vh;width: 100%;height: 5vh;text-align: center;font-size: 3vh;color: orange;font-weight: bold;">
+            
+        </div>
+    </div>
+</div>
+
+</body>
+<script type="text/javascript" src="/files/js/jquery-1.9.1.min.js"></script>
+<script type="text/javascript" src="/fiesc/js/vue.min.js"></script>
+<script type="text/javascript" src="/fiesc/js/vue-resource.min.js"></script>
+<script type="text/javascript" src="/files/js/vant.min.js"></script>
+<script src="https://res.wx.qq.com/open/js/jweixin-1.0.0.js"></script>
+<script type="text/javascript" src="/files/js/inviteDetail_api.js?v=112"></script>
+<script type="text/javascript" src="/files/js/clipboard.min.js"></script>
+<script type="text/javascript" src="/files/js/fuzhi_xl.js?v=1201809172"></script>
+</html>
